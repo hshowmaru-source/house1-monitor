@@ -22,8 +22,8 @@ if(e.pointerType==='mouse'&&matchMedia('(min-width:721px)').matches){
  v.pcDot.style.background=near.label==='温度'?'#f00000':near.label==='湿度'?'#005bff':near.label==='CO₂'?'#008000':near.label==='照度'?'#ff8c00':'#18324c';
  v.pcDot.style.left=(near.x-5.5)+'px';v.pcDot.style.top=(near.y-5.5)+'px';v.pcDot.style.display='block';
 }
-tip.innerHTML='<span class="tipline">'+near.label+' '+near.value.toFixed(near.unit==='ppm'||near.unit==='lx'?0:1)+near.unit+'</span><br><span class="tipline">'+stamp(near.t)+'</span>';tip.style.setProperty('--tip-bg',near.label==='温度'?'#f00000':near.label==='湿度'?'#005bff':near.label==='CO₂'?'#008000':near.label==='照度'?'#ff8c00':'#18324c');tip.classList.remove('hidden');tip.style.left=Math.max(2,Math.min(r.width-tip.offsetWidth-2,near.x+8))+'px';tip.style.top=(e.pointerType==='touch'&&matchMedia('(max-width:720px)').matches?Math.max(2,Math.min(r.height-tip.offsetHeight-2,near.y+(v.tipOffsets?.[near.label]??(-tip.offsetHeight-9)))):Math.max(2,near.y-tip.offsetHeight-9))+'px'}// Mobile tooltip dragging; remember vertical displacement for each series.
-v.tipOffsets={};v.tipDrag=null;
+tip.innerHTML='<span class="tipline">'+near.label+' '+near.value.toFixed(near.unit==='ppm'||near.unit==='lx'?0:1)+near.unit+'</span><br><span class="tipline">'+stamp(near.t)+'</span>';tip.style.setProperty('--tip-bg',near.label==='温度'?'#f00000':near.label==='湿度'?'#005bff':near.label==='CO₂'?'#008000':near.label==='照度'?'#ff8c00':'#18324c');tip.classList.remove('hidden');tip.style.left=Math.max(2,Math.min(r.width-tip.offsetWidth-2,near.x+(e.pointerType==='touch'&&matchMedia('(max-width:720px)').matches?(v.tipXOffsets?.[near.label]??8):8)))+'px';tip.style.top=(e.pointerType==='touch'&&matchMedia('(max-width:720px)').matches?Math.max(2,Math.min(r.height-tip.offsetHeight-2,near.y+(v.tipOffsets?.[near.label]??(-tip.offsetHeight-9)))):Math.max(2,near.y-tip.offsetHeight-9))+'px'}// Mobile tooltip dragging; remember vertical displacement for each series.
+v.tipOffsets={};v.tipXOffsets={};v.tipDrag=null;
 tip.addEventListener('pointerdown',e=>{
  if(e.pointerType!=='touch'||!matchMedia('(max-width:720px)').matches||!v.mobileSelected)return;
  e.preventDefault();e.stopPropagation();
@@ -38,6 +38,7 @@ tip.addEventListener('pointermove',e=>{
  const top=Math.max(2,Math.min(r.height-tip.offsetHeight-2,d.top+e.clientY-d.startY));
  tip.style.left=left+'px';tip.style.top=top+'px';
  v.tipOffsets[v.mobileSelected.label]=top-v.mobileSelected.y;
+ v.tipXOffsets[v.mobileSelected.label]=left-v.mobileSelected.x;
 });
 function finishTipDrag(e){if(!v.tipDrag||v.tipDrag.id!==e.pointerId)return;v.tipDrag=null;if(tip.hasPointerCapture(e.pointerId))tip.releasePointerCapture(e.pointerId)}
 tip.addEventListener('pointerup',finishTipDrag);tip.addEventListener('pointercancel',finishTipDrag);
